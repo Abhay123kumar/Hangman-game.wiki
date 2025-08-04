@@ -101,17 +101,48 @@ example ()
    * In verylog , a register is a variavle that can hold a value (whereas net is continuasly driven and can't hold value)
    * Register doesn't mean the hardware register is mapped in synthesis 
    * Following register types are supported by verylog:
-   ->Reg (mostly used)
+   -> Reg (mostly used)
    -> Integer
    -> Real
    -> time
 
 
+    
+   a) Reg data type
+     * Default values of 'reg' is 'x'
+     * Default declaration of 'reg' defines 1-bit
+     * Used to define procedural statements
+
+     examples
+
+<img width="1120" height="438" alt="Screenshot 2025-08-04 231506" src="https://github.com/user-attachments/assets/8cb242d9-0984-4a28-b30a-b2893e8b3a44" />
 
 
 
 
+   module multilevel_circuit(a,b,c,y);
+   input a,b,c;
+   Output y;
+   reg t1,y;    //t1 and y are declared register data types 
+   always@(a,b,c)
+   begin
+   t1=a&b
+   y=t1&c
+   end
+   endmodule
+   
 
+   b) integer types 
+     * It is used to manipulate quantities
+     * It is more convenient to use it in loop counting rather than reg
+     * Its default size is 32 bit
+ 
+
+    ex.
+
+    wire[15:0]a,b;
+    integer c;
+    c=a+b;
 
 
 
