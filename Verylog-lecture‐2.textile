@@ -92,6 +92,80 @@ endmodule
 
 
 
+Predefined gates in verylog:
+# and (output , input)
+# nand (output , input)
+# or (output , input)
+# xor (output , input)
+# nor (output , input)
+# xnot (output , input)
+# not (output , input)
+
+
+
+
+
+examples
+---------
+module and_gatelevel(a,b,z);
+input a,b;
+output z;
+and(z,a,b);
+endmodule
+
+
+
+
+
+
+4)Switch level modeling 
+
+-in verylog , transistors are referred as switches.These switches work in either conducting (on state) or non conducting mode (off state).
+-Verilog provides ability to design at MOS transister level.
+
+Switch Level Modeling is the lowest level of abstraction in Verilog. It is even lower than the Gate Level. Here, you model your circuit using MOSFET transistors (PMOS and NMOS) directly—just like how real electronic components behave in hardware.
+
+In this model, you use keywords like:
+
+nmos – to model an NMOS transistor
+
+pmos – to model a PMOS transistor
+
+supply1 and supply0 – represent Vdd (1) and GND (0)
+
+You define how transistors connect signals and control the flow of current in the circuit. This level is rarely used for large designs but is useful to understand how logic gates work internally using transistors.
+
+
+
+module inverter(a, y);
+  input a;
+  output y;
+
+  wire w;
+  supply1 vdd;   // logic 1
+  supply0 gnd;   // logic 0
+
+  pmos (w, vdd, a);  // PMOS source = vdd, gate = a, drain = w
+  nmos (w, gnd, a);  // NMOS source = gnd, gate = a, drain = w
+
+  assign y = w;
+endmodule
+
+
+ex.
+---
+supply1 vdd ko represent karta hai (logic 1)
+supply0 ground ko represent karta hai (logic 0)
+pmos (w, vdd, a) matlab agar a=0 hoga, toh PMOS ON hoga aur w ko vdd se connect karega (y = 1)
+nmos (w, gnd, a) matlab agar a=1 hoga, toh NMOS ON hoga aur w ko ground se connect karega (y = 0)
+Toh ye pura inverter jaisa kaam karta hai:
+a = 0 => y = 1,
+a = 1 => y = 0
+
+
+
+
+
 
 
 
