@@ -19,7 +19,7 @@ Level of abstraction
 * data flow level
 * switch level
 
-Behavioural level
+1) Behavioural level
 * The behavioral level describes what the system does, not how it is implemented.
 * It defines the system's functionality, using algorithms, if-else, loops, etc. — similar to writing software.
 * It doesn't worry about hardware details, like which registers, gates, or flip-flops are used.
@@ -39,17 +39,56 @@ Behavioural level
 
 Yahaan sirf yeh bataya gaya ki a aur b mein se bada kaunsa hai — kaise hardware implement karega, wo baad ka kaam hai (RTL level pe).
 
+# procedural statements
+->always
+->initial
+
+example
+
+module and_behavioural(a,b,z);
+input a,b;
+output z;
+reg z;
+always @(a,b)
+z=a&b;
+endmodule
 
 
 
 
 
+2) Dataflow level
+* In this level of abstraction , we only explain the functionality of the system using assign statements.
+
+ex.
+module and_dataflow(a,b,z);
+input a,b;
+output z;
+assign z=a & b;
+endmodule
 
 
 
 
 
+3) structural or gate level
+The Structural Level is the lowest level of abstraction in Verilog, where you manually connect gates — like building a circuit using real hardware components.
 
+* Structural level mein hum system ko design karte hain basic gates se — jaise AND, OR, NOT, NAND, etc.
+* Har gate module ko explicitly call karke inputs/outputs connect karte hain.
+* Jaise ki breadboard pe gate ICs ko connect karna — waise hi yahan code mein karte ho.
+* You describe how the hardware is built, not just how it behaves or flows.
+
+
+module and_structural(a, b, z);
+  input a, b;
+  output z;
+
+  wire w1;
+
+  and (w1, a, b);  // and gate instance: output, input1, input2
+  assign z = w1;   // output assignment (optional in this case)
+endmodule
 
 
 
