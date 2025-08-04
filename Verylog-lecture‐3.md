@@ -60,10 +60,69 @@ Here data types devided mainly into two types
    Various nets types are:
     *  wire , wand , wor , tri , supply0 , supply1
 
-2) Register
-   * Retains the last values assigned to it.
+
+
+
+
+
+Examples ( of data flow moduling)
+       module multilevel_circuit(a,b,c,y);
+       input a,b,c;
+       output y;             
+       wire  t1;   // net t1 is declared as wire type
+       assign t1=a&b
+       assign y=t1&c;
+       endmodule
+
 
 <img width="1120" height="438" alt="Screenshot 2025-08-04 231506" src="https://github.com/user-attachments/assets/8cb242d9-0984-4a28-b30a-b2893e8b3a44" />
+
+
+
+
+example ()
+      module use_of_wire(a,b,c,d,y);
+      input a,b,c,d;
+      output y;
+      wor y;
+
+
+<img width="1128" height="510" alt="image" src="https://github.com/user-attachments/assets/9caa58ac-78fa-4684-8228-b8af8d03e955" />
+
+      
+      
+
+
+
+
+
+2) Register
+   * Retains the last values assigned to it.
+   * In verylog , a register is a variavle that can hold a value (whereas net is continuasly driven and can't hold value)
+   * Register doesn't mean the hardware register is mapped in synthesis 
+   * Following register types are supported by verylog:
+   ->Reg (mostly used)
+   -> Integer
+   -> Real
+   -> time
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
