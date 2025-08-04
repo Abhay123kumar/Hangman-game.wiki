@@ -144,6 +144,9 @@ example ()
     integer c;
     c=a+b;
 
+   c) real data types -> this is used to store floating numbers.
+                      -> when a real number is assigned to an integer , the number is rounded off to nearest integer.
+
 
 
 
