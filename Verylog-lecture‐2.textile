@@ -1,0 +1,14 @@
+Declaration of inputs and outputs
+
+After declaration of module , define input and outputs ports;
+examples
+........
+
+input a,b; // here a and b are two input ports of one bit each
+output z;  // here z is an output port of one bit
+
+if input and output ports is more than one bit then they can be defined as an array.
+examples
+-------
+input[3:0]a;
+
