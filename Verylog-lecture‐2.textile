@@ -12,3 +12,47 @@ examples
 -------
 input[3:0]a;
 
+
+Level of abstraction 
+* Behavioural level
+* structure level
+* data flow level
+* switch level
+
+Behavioural level
+* The behavioral level describes what the system does, not how it is implemented.
+* It defines the system's functionality, using algorithms, if-else, loops, etc. — similar to writing software.
+* It doesn't worry about hardware details, like which registers, gates, or flip-flops are used.
+  ex. "If input is 1, turn on the light. Else turn it off."
+       You don’t worry how it turns on or what circuit is used — just what should happen.
+
+
+  verylog ex.
+      always @(posedge clk)
+      begin
+          if (a > b)
+              max = a;
+          else
+              max = b;
+      end
+
+
+Yahaan sirf yeh bataya gaya ki a aur b mein se bada kaunsa hai — kaise hardware implement karega, wo baad ka kaam hai (RTL level pe).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
